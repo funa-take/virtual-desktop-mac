@@ -37,7 +37,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         newWindowActivator.start()
         // ディスプレイが消えている間に動かされたウィンドウを移してきたときは、2秒ごとの確認を待たずに元の位置へ戻す
         windowList.onWindowsMoved = { [weak self] in self?.windowLayout.check() }
-        // 一覧を閉じると VDMac がアクティブになり、どのウィンドウもアクティブにせずに閉じるとそのまま残るため、
+        // 一覧を開くと VDMac がアクティブになり、どのウィンドウもアクティブにせずに閉じるとそのまま残るため、
         // 最前面のウィンドウをアクティブにする
         windowList.onNothingActivated = { [weak self] in self?.activateTopWindow(keepingFrontApp: false) }
         if Config.activateTopWhenWindowClosed || Config.showActiveWindowHighlight {

@@ -66,8 +66,8 @@ final class WindowList: NSObject, NSTableViewDataSource, NSTableViewDelegate, NS
         scrollView.hasVerticalScroller = true
 
         let hint = NSTextField(labelWithString: """
-            [Enter / M / Ctrl+M]: Move Selected Windows Here    [G / Ctrl+G]: Gather Windows
-            [Click / A / Ctrl+A]: Activate Selected Window    [P / Ctrl+P]: (Un)Pin Selected Windows
+            [Enter / M / Ctrl+M]: Move Selected Windows Here   [G / Ctrl+G]: Gather Windows
+            [Click / A / Ctrl+A]: Activate Selected Window   [P / Ctrl+P]: (Un)Pin Selected Windows
             [Shift]: Keep List Open
             """)
         let exitButton = NSButton(title: "Exit", target: self, action: #selector(exitButtonClicked))

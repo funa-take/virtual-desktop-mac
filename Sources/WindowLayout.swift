@@ -124,8 +124,8 @@ final class WindowLayout {
             let center = CGPoint(x: window.frame.midX, y: window.frame.midY)
             guard let (uuid, bounds) = displays.first(where: { $0.value.contains(center) }) else { continue }
             next[window.id] = Placement(display: uuid, frame: window.frame.offsetBy(dx: -bounds.minX, dy: -bounds.minY))
-            placements = next
         }
+        placements = next
     }
 
     private static func setFrame(_ element: AXUIElement, _ frame: CGRect) {
