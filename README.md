@@ -29,9 +29,9 @@ macOS の更新で動かなくなることがある(macOS 26 で動作を確認)
 アプリはビルドのたびに同じ証明書で署名する。署名が変わると macOS が別のアプリとみなし、下記の権限が外れるため。
 
 1. キーチェーンアクセスを開く(Spotlight で検索すると「パスワード」アプリが出るため、次のコマンドで開く)
-```bash
-open "/System/Library/CoreServices/Applications/Keychain Access.app"
-```
+   ```bash
+   open "/System/Library/CoreServices/Applications/Keychain Access.app"
+   ```
 2. メニューの「キーチェーンアクセス」→「証明書アシスタント」→「証明書を作成...」
 3. 名前 `vdmac-local`、固有名のタイプ「自己署名ルート」、証明書のタイプ「コード署名」で作成する
 

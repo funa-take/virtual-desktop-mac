@@ -22,7 +22,7 @@ enum SkyLight {
         skyLight, "SLSCopySpacesForWindows", as: (@convention(c) (Int32, Int32, CFArray) -> Unmanaged<CFArray>?).self)
     private static let SLSCopyWindowsWithOptionsAndTags = symbol(
         skyLight, "SLSCopyWindowsWithOptionsAndTags",
-        as: (@convention(c) (Int32, Int32, CFArray, UInt32, UnsafeMutablePointer<UInt64>, UnsafeMutablePointer<UInt64>)
+        as: (@convention(c) (Int32, UInt32, CFArray, UInt32, UnsafeMutablePointer<UInt64>, UnsafeMutablePointer<UInt64>)
             -> Unmanaged<CFArray>?).self)
 
     private static let _SLPSSetFrontProcessWithOptions = symbol(

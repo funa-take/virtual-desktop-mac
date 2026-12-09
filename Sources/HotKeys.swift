@@ -16,9 +16,8 @@ final class HotKeys {
         var eventType = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
         InstallEventHandler(GetApplicationEventTarget(), { _, event, userData in
             var hotKeyID = EventHotKeyID()
-            GetEventParameter(event, EventParamName(kEventParamDirectObject),
-                EventParamType(typeEventHotKeyID),
-                                nil, MemoryLayout<EventHotKeyID>.size, nil, &hotKeyID)
+            GetEventParameter(event, EventParamName(kEventParamDirectObject), EventParamType(typeEventHotKeyID),
+                              nil, MemoryLayout<EventHotKeyID>.size, nil, &hotKeyID)
             let hotKeys = Unmanaged<HotKeys>.fromOpaque(userData!).takeUnretainedValue()
             hotKeys.handlers[hotKeyID.id]?()
             return noErr
