@@ -10,3 +10,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: SIGN_IDENTITY=- ./build.sh
+      # upload-artifact は実行権限を保存しないため、権限と署名を保つ ditto で固めてから渡す
+      - run: ditto -c -k --keepParent build/VDMac.app VDMac.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: VDMac
+          path: VDMac.zip
