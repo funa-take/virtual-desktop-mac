@@ -22,6 +22,26 @@ macOS の更新で動かなくなることがある(macOS 26 で動作を確認)
 - macOS 26 以降
 - Swift コンパイラ(Xcode Command Line Tools。`xcode-select --install` で入る)
 
+## ビルド済みのアプリを使う
+
+[Releases](https://github.com/funa-take/virtual-desktop-mac/releases) に Apple Silicon 向けのビルド済みアプリ(`VDMac.zip`)を置いている。この場合、Swift コンパイラと署名用の証明書は不要。
+
+```bash
+gh release download -R funa-take/virtual-desktop-mac -p VDMac.zip
+ditto -x -k VDMac.zip ~/Applications
+open ~/Applications/VDMac.app
+```
+
+ブラウザでダウンロードした場合は、ファイルに付く隔離属性で起動が止められるため、初回の起動前に次を実行する。
+
+```bash
+xattr -dr com.apple.quarantine ~/Applications/VDMac.app
+```
+
+あとは「初回の準備」の 2・4・5 を行う(`build/VDMac.app` は `~/Applications/VDMac.app` に読み替える)。
+
+更新するときは、アプリを終了してから同じ手順を行う。ビルド済みのアプリは署名がビルドごとに変わるため、更新のたびに権限を付け直す必要がある(システム設定で `VDMac` を「-」で削除してから追加し直す)。
+
 ## 初回の準備
 
 ### 1. 署名用の証明書を作る
@@ -172,3 +192,12 @@ Enter や G では移さず、アクティブにだけする。
 - ディスプレイが一時的に消えたときの位置の復元で、記録したときに2つのディスプレイにまたがっていたウィンドウは、
   位置は戻るが大きさが戻らないことがある(macOS は、ディスプレイにまたがったウィンドウの大きさの変更を無視するため)
 - 動かなくなったときの手がかりは、コンソール.app でプロセス `VDMac` のログを見る
+
+## リリースの作り方
+
+タグを push すると、GitHub Actions がビルドして Release を作り、`VDMac.zip` を添付する。
+
+```bash
+git tag v0.2.0
+git push origin v0.2.0
+```
